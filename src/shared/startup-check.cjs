@@ -14,7 +14,7 @@ if (!bun || !cli || !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs >
   const logPath = join(dirname(cli), 'startup-check.log');
   const limit = 1024 * 1024;
   let output = Buffer.alloc(0), truncated = false, finished = false;
-  const versionPattern = /^\d+\.\d+\.\d+[^\r\n]*\(Claude Code\)\s*$/;
+  const versionPattern = /\d+\.\d+\.\d+[^\r\n]*\(Claude Code\)/;
   let stdoutLine = '', sawVersion = false;
   const child = spawn(bun, [cli, '--version'], {
     stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
